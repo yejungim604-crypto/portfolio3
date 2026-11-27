@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>예준의 포트폴리오 | 간호학과 김예준</title>
+  <style>
+    /* =========================================
+       1. 기본 설정 및 색상 변수 정의
+       ========================================= */
+    :root {
+      --primary-color: #B85042;     /* 주색: 테라코타 레드 */
+      --primary-dark: #963E32;      /* 호버용 어두운 주색 */
+      --secondary-color: #E7E8D1;   /* 보조색: 웜 베이지/크림 */
+      --bg-light: #FAFBF5;          /* 밝은 배경색 */
+      --text-dark: #2C2C2C;         /* 본문 진한 회색 */
+      --text-muted: #5A5A5A;        /* 보조 텍스트 회색 */
+      --white: #FFFFFF;
+      --radius: 12px;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth; /* 메뉴 클릭 시 부드러운 스크롤 */
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+      color: var(--text-dark);
+      background-color: var(--bg-light);
+      line-height: 1.65;
+      word-break: keep-all; /* 한글 단어 단위 줄바꿈으로 가독성 향상 */
+    }
+
+    /* 공통 컨테이너 */
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* =========================================
+       2. 내비게이션 바 (상단 고정)
+       ========================================= */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(231, 232, 209, 0.95);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(184, 80, 66, 0.15);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 60px;
+    }
+
+    .nav-logo {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-color);
+    }
+
+    /* =========================================
+       3. 헤더 섹션 (이름, 한 줄 소개)
+       ========================================= */
+    header {
+      background-color: var(--primary-color);
+      color: var(--white);
+      padding: 90px 20px;
+      text-align: center;
+    }
+
+    header .badge {
+      display: inline-block;
+      background-color: var(--secondary-color);
+      color: var(--primary-color);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      letter-spacing: 0.03em;
+    }
+
+    header h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    header p.subtitle {
+      font-size: 1.15rem;
+      color: var(--secondary-color);
+      max-width: 600px;
+      margin: 0 auto 30px;
+      font-weight: 400;
+    }
+
+    .btn-header {
+      display: inline-block;
+      background-color: var(--secondary-color);
+      color: var(--text-dark);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 13px 28px;
+      border-radius: var(--radius);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-header:hover {
+      background-color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================
+       4. 공통 섹션 스타일
+       ========================================= */
+    section {
+      padding: 75px 0;
+    }
+
+    section:nth-of-type(even) {
+      background-color: var(--secondary-color);
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary-color);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .section-desc {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 42px;
+      font-size: 1rem;
+    }
+
+    /* =========================================
+       5. 소개 섹션 (About)
+       ========================================= */
+    .about-card {
+      background-color: var(--white);
+      padding: 36px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border-left: 6px solid var(--primary-color);
+    }
+
+    .about-card p {
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+    }
+
+    .about-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* =========================================
+       6. 프로젝트 갤러리 (Projects)
+       ========================================= */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .project-card {
+      background-color: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .project-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: #F4F5EA;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain; /* 작품 전체가 잘리지 않도록 설정 */
+      display: block;
+    }
+
+    .promo-video-wrap {
+      margin-top: 40px;
+      background-color: var(--white);
+      padding: 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .promo-video-wrap h3 {
+      font-size: 1.25rem;
+      color: var(--primary-color);
+      margin-bottom: 8px;
+    }
+
+    .promo-video-wrap p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .promo-video-wrap video {
+      width: 100%;
+      max-width: 720px;
+      border-radius: 8px;
+      background-color: #111;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .project-body {
+      padding: 24px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 6px;
+    }
+
+    .project-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+    }
+
+    .project-text {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+
+    /* =========================================
+       7. 스킬 섹션 (Skills)
+       ========================================= */
+    .skills-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 12px;
+    }
+
+    .skills-header .section-title {
+      margin-bottom: 0;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .skills-line {
+      flex-grow: 1;
+      height: 2px;
+      background-color: rgba(184, 80, 66, 0.25);
+    }
+
+    .skills-desc {
+      color: var(--text-muted);
+      margin-bottom: 36px;
+      font-size: 1rem;
+      text-align: left;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .skill-box {
+      background-color: var(--white);
+      padding: 28px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-align: left;
+    }
+
+    .skill-box h3 {
+      font-size: 1.15rem;
+      color: var(--primary-color);
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid rgba(184, 80, 66, 0.2);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: 10px;
+    }
+
+    .skill-tag {
+      background-color: #F4F5EB;
+      color: var(--text-dark);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(184, 80, 66, 0.15);
+    }
+
+    /* =========================================
+       8. 연락처 섹션 (Contact) & 푸터
+       ========================================= */
+    .contact-box {
+      background-color: var(--white);
+      padding: 40px 28px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: var(--bg-light);
+      padding: 14px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 600;
+      border: 1px solid rgba(184, 80, 66, 0.2);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .contact-item:hover {
+      background-color: var(--primary-color);
+      color: var(--white);
+    }
+
+    footer {
+      background-color: var(--text-dark);
+      color: var(--secondary-color);
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.88rem;
+    }
+
+    /* =========================================
+       9. 모바일 및 태블릿 반응형 처리
+       ========================================= */
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: 14px;
+      }
+
+      .nav-links a {
+        font-size: 0.85rem;
+      }
+
+      header {
+        padding: 65px 20px;
+      }
+
+      header h1 {
+        font-size: 2rem;
+      }
+
+      header p.subtitle {
+        font-size: 1rem;
+      }
+
+      section {
+        padding: 55px 0;
+      }
+
+      .about-card {
+        padding: 24px;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr; /* 모바일에서 1열 배치 */
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr; /* 모바일에서 1열 배치 */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="#top" class="nav-logo">PORTFOLIO</a>
+      <ul class="nav-links">
+        <li><a href="#about">소개</a></li>
+        <li><a href="#projects">프로젝트</a></li>
+        <li><a href="#skills">스킬</a></li>
+        <li><a href="#contact">연락처</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 1. 헤더 (이름, 한 줄 소개) -->
+  <header id="top">
+    <div class="container">
+      <span class="badge">간호학과 · 김예준</span>
+      <h1>예준의 포트폴리오</h1>
+      <p class="subtitle">AI 도구를 활용해 건강캠페인과 간호 콘텐츠를 직접 기획하고 제작하는 간호학과 학생입니다.</p>
+      <a href="#projects" class="btn-header">작업물 보러가기</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. 소개 -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">소개</h2>
+        <p class="section-desc">저의 전공과 이번 학기 실습 소감을 소개합니다.</p>
+        <div class="about-card">
+          <p>
+            안녕하세요, <strong>간호학과</strong>에 재학 중인 <strong>김예준</strong>입니다.
+          </p>
+          <p>
+            이번 학기 수업을 처음 봤을 때는 되게 쉬워 보였는데, 막상 직접 해보니 생각보다 너무 복잡하고 머리가 아플 정도로 어려웠습니다. 시행착오를 겪으며 하나씩 완성해 나간 저의 결과물들을 아래 갤러리에 담았습니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 프로젝트 갤러리 -->
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">프로젝트 갤러리</h2>
+        <p class="section-desc">주차별로 AI 도구를 활용해 직접 제작한 작품들입니다.</p>
+        <div class="project-grid">
+          
+          <!-- 1. images/work1.png -->
+          <article class="project-card">
+            <div class="project-thumb">
+              <img 
+                src="images/work1.png" 
+                alt="건강캠페인 작품 미리보기"
+                onerror="this.onerror=null; this.src='https://placehold.co/800x600/B85042/E7E8D1?text=images/work1.png';"
+              >
+            </div>
+            <div class="project-body">
+              <span class="project-tag">7주차 · 제미나이</span>
+              <h3 class="project-title">건강캠페인</h3>
+              <p class="project-text">
+                제미나이를 활용하여 제작한 올바른 손씻기 6단계 건강캠페인 리플렛입니다.
+              </p>
+            </div>
+          </article>
+
+          <!-- 2. images/work2.png -->
+          <article class="project-card">
+            <div class="project-thumb">
+              <img 
+                src="images/work2.png" 
+                alt="명함 만들기 앞면 미리보기"
+                onerror="this.onerror=null; this.src='https://placehold.co/800x600/2C2C2C/E7E8D1?text=images/work2.png';"
+              >
+            </div>
+            <div class="project-body">
+              <span class="project-tag">7주차 · 제미나이</span>
+              <h3 class="project-title">명함 만들기</h3>
+              <p class="project-text">
+                제미나이를 활용하여 디자인한 간호학과 학생 명함 앞면입니다.
+              </p>
+            </div>
+          </article>
+
+          <!-- 3. images/work3.png -->
+          <article class="project-card">
+            <div class="project-thumb">
+              <img 
+                src="images/work3.png" 
+                alt="명함 만들기 뒷면 미리보기"
+                onerror="this.onerror=null; this.src='https://placehold.co/800x600/B85042/E7E8D1?text=images/work3.png';"
+              >
+            </div>
+            <div class="project-body">
+              <span class="project-tag">7주차 · 제미나이</span>
+              <h3 class="project-title">명함 만들기</h3>
+              <p class="project-text">
+                제미나이를 활용하여 구성한 학과 로고 중심의 명함 뒷면 디자인입니다.
+              </p>
+            </div>
+          </article>
+
+          <!-- 4. images/work4.png -->
+          <article class="project-card">
+            <div class="project-thumb">
+              <img 
+                src="images/work4.png" 
+                alt="건강캠페인 포스터 작품 미리보기"
+                onerror="this.onerror=null; this.src='https://placehold.co/800x600/2C2C2C/E7E8D1?text=images/work4.png';"
+              >
+            </div>
+            <div class="project-body">
+              <span class="project-tag">6주차 · 챗GPT</span>
+              <h3 class="project-title">건강캠페인 포스터</h3>
+              <p class="project-text">
+                챗GPT를 활용해 기획하고 제작한 올바른 손씻기 방법 캠페인 포스터입니다.
+              </p>
+            </div>
+          </article>
+
+          <!-- 5. images/work5.png -->
+          <article class="project-card">
+            <div class="project-thumb">
+              <img 
+                src="images/work5.png" 
+                alt="손씻기 인포그래픽 만들기 작품 미리보기"
+                onerror="this.onerror=null; this.src='https://placehold.co/800x600/B85042/E7E8D1?text=images/work5.png';"
+              >
+            </div>
+            <div class="project-body">
+              <span class="project-tag">6주차 · 제미나이 + 미리캔버스</span>
+              <h3 class="project-title">손씻기 인포그래픽 만들기</h3>
+              <p class="project-text">
+                제미나이와 미리캔버스를 함께 사용해 만든 올바른 손위생 6단계 인포그래픽입니다.
+              </p>
+            </div>
+          </article>
+
+          <!-- 6. images/work6.png -->
+          <article class="project-card">
+            <div class="project-thumb">
+              <img 
+                src="images/work6.png" 
+                alt="간호학과 마스코트 캐릭터 만들기 작품 미리보기"
+                onerror="this.onerror=null; this.src='https://placehold.co/800x600/2C2C2C/E7E8D1?text=images/work6.png';"
+              >
+            </div>
+            <div class="project-body">
+              <span class="project-tag">6주차 · 제미나이</span>
+              <h3 class="project-title">간호학과 마스코트 캐릭터 만들기</h3>
+              <p class="project-text">
+                제미나이를 활용하여 제작한 간호학과 마스코트 캐릭터 스티커입니다.
+              </p>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- 영상 섹션 (images/promo.mp4) -->
+        <div class="promo-video-wrap">
+          <h3>홍보 영상</h3>
+          <p>재생 버튼을 눌러 제작된 영상을 확인해 보세요.</p>
+          <video controls preload="metadata">
+            <source src="images/promo.mp4" type="video/mp4">
+            브라우저가 비디오 태그를 지원하지 않습니다. (images/promo.mp4)
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 스킬 -->
+    <section id="skills">
+      <div class="container">
+        <div class="skills-header">
+          <h2 class="section-title">스킬</h2>
+          <div class="skills-line"></div>
+        </div>
+        <p class="skills-desc">작품 기획과 제작에 활용한 도구입니다.</p>
+        <div class="skills-grid">
+          <div class="skill-box">
+            <h3>생성형 AI</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">제미나이 (Gemini)</span>
+              <span class="skill-tag">챗GPT (ChatGPT)</span>
+              <span class="skill-tag">프롬프트 작성</span>
+            </div>
+          </div>
+          <div class="skill-box">
+            <h3>디자인 &amp; 편집</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">미리캔버스</span>
+              <span class="skill-tag">인포그래픽 구성</span>
+              <span class="skill-tag">영상 편집</span>
+            </div>
+          </div>
+          <div class="skill-box">
+            <h3>전공 역량</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">보건·건강캠페인 기획</span>
+              <span class="skill-tag">손위생 교육 자료 제작</span>
+              <span class="skill-tag">웹 포트폴리오 구성</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 연락처 -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">연락처</h2>
+        <p class="section-desc">함께 나누고 싶은 이야기나 프로젝트 제안이 있다면 언제든 편하게 연락해 주세요.</p>
+        <div class="contact-box">
+          <p>보내주신 메시지는 확인 후 24시간 이내에 답장드립니다.</p>
+          <div class="contact-items">
+            <a href="mailto:yejunkim604@gmail.com" class="contact-item">
+              <span>이메일:</span>
+              <span>yejunkim604@gmail.com</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer>
+    <div class="container">
+      <p style="margin-bottom: 8px; color: var(--white); font-weight: 600;">이 사이트의 글과 작품은 AI 도구의 도움으로 만들고 직접 다듬었습니다</p>
+      <p>&copy; 2026 김예준. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
